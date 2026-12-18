@@ -12,6 +12,19 @@ A collection of [Agent Skills](https://agentskills.io/specification) for explori
 | [gradient-mockup](skills/gradient-mockup/SKILL.md) | Add new features, game mechanics, or content. Each idea comes with a sample you can judge. | [A lighthouse puzzle game](skills/gradient-mockup/references/example.md) |
 | [gradient-improve](skills/gradient-improve/SKILL.md) | Rework something you already have. Compare each revision with the same original. | [A mobile rail alert](skills/gradient-improve/references/example.md) |
 
+## Visual examples
+
+[Open the interactive gallery](https://bnels23.github.io/my-skills/) to compare 40 concepts in phone and desktop layouts. The screens use fictional data. Each Improve study includes the original layout for comparison.
+
+[![LineMint market consensus and ticket redesign beside the FantasyPunting landing atlas and matchup scoreboard](examples/preview.png)](https://bnels23.github.io/my-skills/)
+
+| Project | Ten new features | Ten revisions |
+| --- | --- | --- |
+| LineMint | [Odds and ticket tools](https://bnels23.github.io/my-skills/#linemint-mockup) | [Ticket board](https://bnels23.github.io/my-skills/#linemint-improve) |
+| FantasyPunting | [Game day and league history](https://bnels23.github.io/my-skills/#fantasypunting-mockup) | [Live matchup](https://bnels23.github.io/my-skills/#fantasypunting-improve) |
+
+[Download the PNG overviews, browse the source, or run the gallery offline.](examples/)
+
 ## Install
 
 With Node.js installed, run the [Skills CLI](https://github.com/vercel-labs/skills) in the project where you want to use the skills.

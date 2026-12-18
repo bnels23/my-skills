@@ -6,3 +6,4 @@ Thumbs.db
 __pycache__/
 *.py[cod]
 .agent-workstation/local.json
+.gallery-checks/

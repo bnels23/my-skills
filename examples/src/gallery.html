@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gradient · Visual examples</title>
+<style>/* FONTS */
+:root{font-family:Inter,system-ui,sans-serif;color:#202127;background:#f6f6f4;--line:#dcdcd9;--ink:#202127;--muted:#64666d;--blue:#483fcc;font-synthesis:none;letter-spacing:-.02em}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+button,select{font:inherit;letter-spacing:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);border-radius:9px;min-height:40px;padding:0 13px;background:white;font-size:13px;font-weight:580}
+button:hover,select:hover{border-color:#95969e}button:focus-visible,select:focus-visible{outline:3px solid #867dde;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+.container{width:min(94%,1510px);margin:0 auto}
+header,.row,.left,.switch,.tools,.eyebrow,.cap,.bar,footer{display:flex;align-items:center;gap:10px}
+header,footer,.row,.cap,.bar{justify-content:space-between}
+header{height:78px;border-bottom:1px solid var(--line)}
+.left{font-size:19px;font-weight:760;letter-spacing:-.055em}.left svg{width:34px}.left span{font-weight:450;color:var(--muted);letter-spacing:-.025em}
+.switch{gap:1px;padding:3px;border:1px solid var(--line);border-radius:11px;background:#eaeae7}
+.switch button{min-height:35px;border:0;background:none;border-radius:8px;color:#565960;display:flex;align-items:center;justify-content:center;gap:7px}
+.switch button[aria-pressed=true]{background:white;color:#161922;box-shadow:0 1px 4px #1313271a}.switch button:hover{color:#000}
+.switch button svg{width:16px;height:16px}.switch .mark{font-size:14px;color:#fff;background:#f44e2c;border-radius:5px;width:20px;line-height:20px;font-weight:900;letter-spacing:-.1em}.switch .mark.fp{color:#11203a;background:#b7ed60;letter-spacing:-.05em;font-size:11px}
+.intro{margin:30px 0 24px;align-items:end}.eyebrow{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:9px}
+h1{font-size:clamp(30px,3vw,44px);letter-spacing:-.058em;line-height:1.12;font-weight:660}
+p{color:var(--muted);font-size:14px;line-height:1.48}.intro p{margin-top:8px}
+.tools{flex-wrap:wrap}.action{background:var(--ink);color:#fff;border-color:var(--ink)}.action:hover{background:#363741}
+.grid{display:grid;gap:26px 18px;grid-template-columns:repeat(5,minmax(0,1fr))}.grid.desktop{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{display:block;background:none;border:none;padding:0;min-width:0;text-align:left;align-self:start}
+.view{pointer-events:none;display:block;overflow:hidden;border-radius:10px;box-shadow:0 1px 2px #13142612,0 5px 12px #17152a0b;outline:1px solid #11131b19}
+.tile:hover .view,.zoom:hover .view{outline:2px solid var(--blue)}.tile:hover b{color:var(--blue)}
+.cap{margin:13px 0 5px;font-size:11px;letter-spacing:.025em;font-weight:600;color:var(--muted);justify-content:flex-start;gap:7px}.cap em{font-style:normal;color:var(--blue);margin-left:auto}.num{font:600 12px Inter;letter-spacing:-.03em;background:#e5e4df;border-radius:5px;display:inline-block;padding:3px 6px;color:var(--ink)}
+.tile>b{font-size:15px;font-weight:640;line-height:1.28;letter-spacing:-.028em}.level{width:6px;height:6px;border-radius:50%;background:var(--color)}
+footer{margin:36px 0 16px;padding:19px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.5}a{color:var(--blue);text-underline-offset:3px;text-decoration:none}a:hover{text-decoration:underline}
+dialog{color:inherit;background:#f6f6f4;border:0;max-width:none;max-height:none;margin:0;width:100%;height:100%;padding:0;overflow:auto}
+body:has(dialog[open]){overflow:hidden}
+.bar{position:sticky;top:0;z-index:5;background:#f6f6f4;border-bottom:1px solid var(--line);padding:12px max(3vw,14px);flex-wrap:wrap}
+.bar .tools{gap:6px}.bar .left{font-size:17px}.bar button{padding:0 13px}.bar [aria-pressed=true]{background:#e4dfff;color:var(--blue);border-color:#cbc3ff}
+.focus{display:grid;gap:24px;max-width:460px;padding:18px 18px 40px;margin:auto}.focus.pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:946px}
+.focus.desk{max-width:1176px}.focus.desk.pair{max-width:1820px}
+.pane{min-width:0}.pane .row{margin-bottom:13px;gap:7px}.pane select{width:100%;min-width:0;font-weight:650;font-size:14px}
+.pane p{margin-top:12px}.pane p b{color:#242632}.zoom{display:block;background:none;cursor:zoom-in;width:100%;border:0;padding:0;border-radius:10px}
+#zoom{background:#14161b;color:#fff}#zoom button{color:#121215;position:sticky;top:12px;left:12px;z-index:3;display:block}
+#large{margin:8px auto 28px;max-width:none}.original{color:var(--blue)}
+@media(max-width:1110px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.desktop{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{align-items:start;flex-direction:column;gap:16px}.intro p{margin-top:5px}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.left span{display:none}.focus.pair{gap:12px;padding-inline:10px}.focus.desk.pair{grid-template-columns:1fr}.bar{gap:8px}.bar .left{font-size:15px}.bar .left span{display:inline}}
+@media(max-width:660px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}.grid.desktop{grid-template-columns:1fr}
+header{height:auto;align-items:stretch;flex-direction:column;gap:12px;padding:15px 0}.switch button{flex:1;padding:0 8px}.left span{display:inline}.intro{margin:17px 0}.eyebrow{font-size:10px}.intro p{font-size:13px}.tools{gap:7px}.intro .tools{width:100%}.intro .tools .switch{flex:1}.tools button{padding:0 10px;font-size:12px}.cap{font-size:10px;gap:4px}.cap em{font-size:0}.cap em:after{content:'★';font-size:12px}.tile>b{font-size:13px}.view{border-radius:6px}.pane select{font-size:12px;padding:0 4px}.focus{padding:12px}.pane p{font-size:12px}.bar{padding:8px}.bar .tools{width:100%;gap:4px}.bar .tools button{padding:0 8px;flex:auto}.bar .left{display:none}footer{flex-wrap:wrap}.container{width:93%}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="left"><svg viewBox="0 0 36 29" aria-hidden="true"><path fill="#f46632" d="M6 18h6L7 28H1z"/><path fill="#e84763" d="M15 12h6l-8 16H7z"/><path fill="#9953cc" d="M24 6h6L19 28h-6z"/><path fill="#5244d7" d="M33 0h3L25 28h-6z"/></svg>Gradient<span> / &nbsp; Visual examples</span></div>
+<div class="switch" id="brands"><button><span class="mark">//</span> LineMint</button><button><span class="mark fp">FP</span> FantasyPunting</button></div>
+<div class="switch" id="modes"><button>Mockup</button><button>Improve</button></div>
+</header>
+<div class="row intro">
+<div><div class="eyebrow" id="label"></div><h1 id="title"></h1><p id="brief"></p></div>
+<div class="tools"><div class="switch" id="devices"><button><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="1" width="10" height="16" rx="2"/><path d="M7 14h4"/></svg>Phone</button><button><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="2" width="16" height="11" rx="2"/><path d="M9 13v3M5 16h8"/></svg>Desktop</button></div><button class="action" id="compare">Compare</button></div>
+</div>
+<main class="grid" id="index"></main>
+<footer><span>Illustrative screens with fictional data. Original views are recreations.</span><a href="https://github.com/bnels23/my-skills">Skills &amp; source ↗</a></footer>
+</div>
+<dialog id="detail" aria-label="Concept viewer"><div class="bar"><div class="left" id="name"></div><div class="tools"><button id="prev" aria-label="Previous concept">←</button><button id="next" aria-label="Next concept">→</button><button id="device"></button><button id="pair">Compare</button><button id="close">All ten</button></div></div><div id="focus" class="focus"></div></dialog>
+<dialog id="zoom" aria-label="Enlarged screen"><button id="out">← &nbsp; Back to gallery</button><div id="large"></div></dialog>
+<!-- NOTICES -->
+<script>/* SCREENS */</script>
+<script>  const el=id=>document.getElementById(id)
+  const detail=el('detail'),zoom=el('zoom')
+  let g=0,wide=false,index=1,other=null
+  const nav=(id,fn)=>[...el(id).children].forEach((b,i)=>b.onclick=()=>fn(i))
+  const active=(id,i)=>[...el(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+  const color=n=>n<3?'#e76b30':n<6?'#d34364':n<9?'#9a50bc':'#5244d7'
+  function draw(){
+    observer.disconnect()
+    const group=groups[g]
+    active('brands',g>>1);active('modes',g%2);active('devices',Number(wide))
+    el('label').textContent=group.app+'   /   gradient-'+group.mode.toLowerCase()
+    el('title').textContent=['New tools for the odds board','Ten takes on the ticket board','A new kind of game day','Ten ways to read a matchup'][g]
+    el('brief').textContent=g%2?'Compare each revision with the original, or pair any two designs.':'Ten new features, from simple to incredible. Select one for a closer look.'
+    const grid=el('index')
+    grid.className='grid'+(wide?' desktop':'')
+    grid.innerHTML=group.items.map(({title},i)=>`<button class="tile"><span class="view"></span><span class="cap"><span class="num">${number(i+1)}</span><span class="level" style="--color:${color(i+1)}"></span>${level(i+1)}${group.pick===i+1?'<em>Start here</em>':''}</span><b>${title}</b></button>`).join('')
+    ;[...grid.children].forEach((tile,i)=>{mount(tile.firstChild,g,i+1,wide);tile.onclick=()=>show(i+1,g%2?0:null)})
+  }
+  function route(id){
+    if(detail.open)detail.close()
+    g=id
+    if(location.hash!=='#'+groups[g].id)location.hash=groups[g].id
+    draw()
+  }
+  function show(n,m=null){
+    if(!detail.open)detail.showModal()
+    index=n;other=m
+    const group=groups[g]
+    el('name').textContent=group.app+' / '+group.mode
+    el('device').textContent=wide?'Phone':'Desktop'
+    el('pair').textContent=m===null?'Compare':'Single'
+    el('pair').setAttribute('aria-pressed',m!==null)
+    el('prev').disabled=n<=1
+    el('next').disabled=n>=10
+    const focus=el('focus')
+    focus.querySelectorAll('.view').forEach(h=>observer.unobserve(h))
+    focus.className='focus'+(wide?' desk':'')+(m===null?'':' pair')
+    focus.innerHTML=''
+    for(const k of [m,n]){
+      if(k===null)continue
+      const item=group.items[k-1]||{title:'Original',note:g===1?'The LineMint straight EV board with its illustrated ticket stubs.':'FantasyPunting’s head-to-head lineup with current and projected scores.'}
+      const col=document.createElement('div')
+      col.className='pane'
+      const side=focus.children.length===0&&m!==null
+      col.innerHTML=`<div class="row"><select aria-label="${side?'Compare with':'Concept'}">${side&&g%2?'<option value="0">Original</option>':''}${group.items.map((t,i)=>`<option value="${i+1}">${number(i+1)} · ${t.title}</option>`).join('')}</select></div>
+      <button class="zoom" aria-label="Enlarge ${item.title}"><span class="view"></span></button>
+      <p><b>${k?level(k):'Before'} &nbsp;·&nbsp; </b>${item.note}</p>${item.test?`<p><b>Try it &nbsp;·&nbsp; </b>${item.test}</p>`:''}`
+      focus.append(col)
+      const select=col.querySelector('select')
+      select.value=k
+      if(m!==null&&side)select.querySelector('[value="'+n+'"]').disabled=true
+      select.onchange=()=>{if(side)show(n,+select.value);else show(+select.value,m===+select.value?n:m);focus.querySelector('[aria-label="'+select.getAttribute('aria-label')+'"]').focus()}
+      col.querySelector('button').onclick=()=>{
+        zoom.showModal()
+        el('large').style.width=(wide?1425:585)+'px'
+        mount(el('large'),g,k,wide)
+        zoom.scrollTo(0,0)
+      }
+      mount(col.querySelector('.view'),g,k,wide)
+    }
+    detail.scrollTop=0
+  }
+  el('compare').onclick=()=>show(groups[g].pick,g%2?0:1)
+  el('pair').onclick=()=>show(index,other===null?(g%2?0:index===1?2:1):null)
+  el('device').onclick=()=>{wide=!wide;draw();show(index,other)}
+  el('close').onclick=()=>detail.close()
+  el('out').onclick=()=>zoom.close()
+  el('prev').onclick=()=>show(index-1,other===index-1?index:other)
+  el('next').onclick=()=>show(index+1,other===index+1?index:other)
+  document.addEventListener('keydown',e=>{
+    if(!detail.open||zoom.open||e.target.tagName==='SELECT')return
+    if(e.key==='ArrowLeft')el('prev').click()
+    if(e.key==='ArrowRight')el('next').click()
+  })
+  nav('brands',i=>route(i*2+g%2))
+  nav('modes',i=>route((g>>1)*2+i))
+  nav('devices',i=>{wide=Boolean(i);draw()})
+  const readRoute=()=>{const id=groups.findIndex(group=>group.id===location.hash.slice(1));if(id!==g||!el('index').children.length){g=Math.max(0,id);draw()}}
+  window.addEventListener('hashchange',readRoute)
+  readRoute()</script>
+</body></html>
