@@ -1,0 +1,23 @@
+{
+  "skill_name": "gradient-mockup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Mock up new things we could add to a neighborhood seed library website. Today it has a printable seed list with crop, days to harvest, spacing and planting month. It must stay a static page people can print in black and white. Text only here.",
+      "expected_output": "Ten distinct, numbered additions from a small printed detail to a surprising use of the seed data. Show actual sample content or layouts for every option. None needs a screen, color, a login or a live service. The last two include a small way to test the idea.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I have a solo puzzle game where a train can switch tracks once per turn. Give me four new mechanics from simple to wild. No multiplayer, no internet, and no new buttons.",
+      "expected_output": "Four mechanics that change play in different ways, with a concrete turn and its outcome for each. The fourth should change what a player plans for while preserving the controls and offline play.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Show me a gradient of new features for a mobile reading app that already has bookmarks, highlights and search. Make a standalone HTML gallery at phone width. Leave the app alone.",
+      "expected_output": "In a file-capable environment, one separate gallery contains ten reviewable additions with believable book content and action states. Existing features do not reappear as new ones. In text-only chat, supply usable HTML or identify the limitation and show equivalent views. State what was actually verified.",
+      "files": []
+    }
+  ]
+}

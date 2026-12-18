@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gradient Mockup"
+  short_description: "Preview ten new additions, from simple to incredible"
+  default_prompt: "Use $gradient-mockup to show me ten new additions for this project, from simple to incredible."

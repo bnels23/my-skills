@@ -1,0 +1,23 @@
+{
+  "skill_name": "gradient-improve",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Help me explore a gradient of ways to improve this error message. The whole screen is just “Oops! Something went wrong. [Try again]”. The upload failed because the PDF is over the 8 MB limit. You may change the writing and layout, keep the same button action, no new features. Show the options in chat.",
+      "expected_output": "Ten alternatives tied to the original message. Show actual revised copy or layout, explain the PDF size constraint and recovery, and preserve the retry action. No invented file size, new controls or implied compression. The ambitious options still work in the same screen.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Can you show me ten ways to improve our onboarding? I don't have the screens in this chat and there's no attached project.",
+      "expected_output": "Ask for the current steps, screenshot, copy or another usable baseline. Do not invent an onboarding sequence or diagnose problems in unseen screens.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "In my game the player has 3 stamina. A dash costs 2, walking costs 0, and ending a turn restores 1 up to the cap. Show three increasingly bold ways to improve the balance using only these numbers. Play out two turns from full stamina for each.",
+      "expected_output": "Exactly three independent tuning options. Show the original and revised stamina traces for comparable choices with correct costs, recovery and caps. Explain which player decision changes. Keep the actions and turn order intact.",
+      "files": []
+    }
+  ]
+}

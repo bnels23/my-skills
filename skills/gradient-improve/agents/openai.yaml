@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gradient Improve"
+  short_description: "Compare ten improvements to something you already have"
+  default_prompt: "Use $gradient-improve to show me ten ways to improve this work, comparing each with the original."
